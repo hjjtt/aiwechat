@@ -150,7 +150,7 @@ CREATE TABLE `orders`  (
 -- ----------------------------
 -- Records of orders
 -- ----------------------------
-INSERT INTO `orders` VALUES (1, 'ORD20260305888D8D', 1, 'completed', 12.00, '湖南省湘潭市', 'autumn', '13813813888', '', '2026-03-05 19:37:20', '2026-03-05 11:39:57');
+INSERT INTO `orders` VALUES (1, 'ORD20260305888D8D', 1, 'completed', 12.00, '湖南省长沙市', 'test_user', '13800138000', '', '2026-03-05 19:37:20', '2026-03-05 11:39:57');
 
 -- ----------------------------
 -- Table structure for user_addresses
@@ -179,8 +179,8 @@ CREATE TABLE `user_addresses`  (
 -- ----------------------------
 -- Records of user_addresses
 -- ----------------------------
-INSERT INTO `user_addresses` VALUES (1, 1, 'autumn', '13813813888', NULL, NULL, NULL, '湖南省湘潭市', '', 27.8563200, 112.9073700, 1, '家', '2026-03-05 11:34:59', '2026-03-05 11:34:59');
-INSERT INTO `user_addresses` VALUES (2, 1, 'autumn', '15107520294', NULL, NULL, NULL, '湖南省湘潭市', '', 27.8563200, 112.9073700, 0, '家', '2026-03-05 11:51:02', '2026-03-05 11:51:02');
+INSERT INTO `user_addresses` VALUES (1, 1, 'test_user', '13800138000', NULL, NULL, NULL, '湖南省长沙市', '', 28.2282000, 112.9388000, 1, '家', '2026-03-05 11:34:59', '2026-03-05 11:34:59');
+INSERT INTO `user_addresses` VALUES (2, 1, 'test_user', '13800138001', NULL, NULL, NULL, '湖南省长沙市', '', 28.2282000, 112.9388000, 0, '家', '2026-03-05 11:51:02', '2026-03-05 11:51:02');
 
 -- ----------------------------
 -- Table structure for user_favorites
@@ -243,7 +243,7 @@ CREATE TABLE `users`  (
 -- ----------------------------
 -- Records of users
 -- ----------------------------
-INSERT INTO `users` VALUES (1, 'oBIgH7KYU_DNvW4Uac3b9zvOyYJw', 'autumn', 'http://tmp/GshCsbI-CCnKe16acc670338149eacc69129f0b46e7b.jpeg', 'active', '2026-03-05 19:03:09', '2026-03-05 19:03:09');
+INSERT INTO `users` VALUES (1, 'oTEST_OPENID_0000000000000000', 'test_user', 'https://example.com/avatar.png', 'active', '2026-03-05 19:03:09', '2026-03-05 19:03:09');
 
 -- ----------------------------
 -- Table structure for feedback
