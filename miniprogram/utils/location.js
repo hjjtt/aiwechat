@@ -3,8 +3,12 @@
  * 使用腾讯地图 API 进行逆地理编码
  */
 
-// 腾讯地图 API Key
-const QQ_MAP_KEY = "OB4BZ-D4W3U-B7VVO-4PJWW-6TKDJ-WPB77";
+// 腾讯地图 API Key —— 取自 utils/config.js，不在此文件中硬编码。
+// 留空时逆地理编码降级为显示经纬度，功能不中断。
+const QQ_MAP_KEY = require("./config").QQ_MAP_KEY || "";
+
+/** 是否已配置地图 Key */
+const hasMapKey = () => Boolean(QQ_MAP_KEY);
 
 // 默认位置（湖南软件职业技大学出版社）
 const DEFAULT_LOCATION = {
@@ -162,6 +166,21 @@ function transformLng(lng, lat) {
  */
 function reverseGeocoding(latitude, longitude) {
   return new Promise((resolve, reject) => {
+    // 未配置地图 Key 时直接降级，不发无效请求
+    if (!hasMapKey()) {
+      resolve({
+        formattedAddress: `${latitude.toFixed(4)}, ${longitude.toFixed(4)}`,
+        province: "",
+        city: "",
+        district: "",
+        street: "",
+        streetNumber: "",
+        detailAddress: "",
+        latitude: latitude,
+        longitude: longitude,
+      });
+      return;
+    }
     wx.request({
       url: `https://apis.map.qq.com/ws/geocoder/v1/`,
       method: "GET",
@@ -287,6 +306,11 @@ function parseAddress(address) {
  */
 async function geocode(address) {
   return new Promise((resolve, reject) => {
+    // 未配置地图 Key 时无法地理编码，明确失败而非静默返回空坐标
+    if (!hasMapKey()) {
+      reject(new Error("未配置腾讯地图 Key，无法进行地理编码"));
+      return;
+    }
     wx.request({
       url: `https://apis.map.qq.com/ws/geocoder/v1/`,
       method: "GET",
